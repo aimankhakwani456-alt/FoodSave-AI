@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodSave AI — Save Food. Reduce Waste. Feed the Future.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gBot" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#e4ffad"/><stop offset=".45" stop-color="#4fd08f"/><stop offset="1" stop-color="#0b6b43"/></radialGradient>
+    <radialGradient id="gRed" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffb4a2"/><stop offset=".5" stop-color="#e5483a"/><stop offset="1" stop-color="#8d1c14"/></radialGradient>
+    <radialGradient id="gOr" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe2b0"/><stop offset=".5" stop-color="#ff9a2e"/><stop offset="1" stop-color="#b35300"/></radialGradient>
+    <radialGradient id="gGr" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#eaffb0"/><stop offset=".5" stop-color="#8ccf2e"/><stop offset="1" stop-color="#3d6b0c"/></radialGradient>
+    <radialGradient id="gSea" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#aee9ff"/><stop offset=".5" stop-color="#2b93c9"/><stop offset="1" stop-color="#0b3c63"/></radialGradient>
+    <linearGradient id="gWick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a45c"/><stop offset="1" stop-color="#7a4a1c"/></linearGradient>
+  </defs>
+  <symbol id="bot" viewBox="0 0 120 140">
+    <line x1="60" y1="8" x2="60" y2="26" stroke="#B8F34A" stroke-width="4"/><circle cx="60" cy="9" r="7" fill="#B8F34A"/>
+    <rect x="18" y="24" width="84" height="68" rx="32" fill="url(#gBot)"/>
+    <rect x="29" y="38" width="62" height="38" rx="18" fill="#0a281e"/>
+    <g class="blink" fill="#B8F34A"><ellipse cx="47" cy="55" rx="7" ry="9"/><ellipse cx="73" cy="55" rx="7" ry="9"/></g>
+    <path d="M51 68q9 7 18 0" stroke="#B8F34A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="34" y="94" width="52" height="40" rx="20" fill="url(#gBot)"/>
+    <ellipse cx="20" cy="108" rx="9" ry="17" fill="url(#gBot)" transform="rotate(25 20 108)"/><ellipse cx="100" cy="108" rx="9" ry="17" fill="url(#gBot)" transform="rotate(-25 100 108)"/>
+    <path d="M60 104c10 2 10 16 0 20-10-4-10-18 0-20z" fill="#B8F34A"/>
+  </symbol>
+</svg>
+
+<div id="jsWarn" style="position:fixed;bottom:0;left:0;right:0;z-index:99;background:#d94b3d;color:#fff;padding:14px;text-align:center">Buttons are not active here. Download this file and open it in Google Chrome.<br>Yahan buttons nahi chalenge: file download karke Google Chrome mein kholein.</div>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#home">🌿 FoodSave <b>AI</b></a>
+    <button id="menu" aria-label="Menu">☰</button>
+    <div id="links">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#scanner">AI Scanner</a><a href="#recipes">Recipes</a><a href="#dashboard">Dashboard</a><a href="#donation">Food Donation</a><a href="#team">Our Team</a>
+      <button class="btn lime sm" data-chat>Try Foodie AI</button>
+    </div>
+  </div>
+</nav>
+
+<section id="home" class="dark">
+  <canvas id="particles"></canvas>
+  <div class="wrap hero">
+    <div>
+      <span class="pill">AI-POWERED FOOD SUSTAINABILITY</span>
+      <h1>Don't Let Good Food <span>Go to Waste.</span></h1>
+      <p style="max-width:520px;font-size:1.08rem">Meet FoodSave AI, your intelligent food companion that transforms food management through artificial intelligence, smart predictions, and sustainable solutions.</p>
+      <div class="row" style="margin-top:28px"><a class="btn lime" href="#features">Explore Features</a><button class="btn ghost" data-chat>Try Foodie AI 🤖</button></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 500 520">
+        <path class="dash" d="M140 110C200 150 180 230 230 290M140 110C260 60 360 90 390 180" stroke="#B8F34A" stroke-width="2.5" fill="none"/>
+        <g transform="translate(140 100)"><circle r="52" fill="#B8F34A" opacity=".14"/><circle r="38" fill="#13A66B" opacity=".5"/><text text-anchor="middle" y="14" font-size="40">🧠</text></g>
+        <ellipse cx="220" cy="470" rx="170" ry="22" fill="#000" opacity=".3"/>
+        <path d="M100 340C110 210 330 210 340 340" stroke="url(#gWick)" stroke-width="15" fill="none"/>
+        <circle cx="135" cy="330" r="50" fill="url(#gRed)"/><circle cx="220" cy="312" r="58" fill="url(#gOr)"/><circle cx="305" cy="332" r="48" fill="url(#gGr)"/>
+        <circle cx="178" cy="350" r="40" fill="url(#gGr)"/><circle cx="262" cy="354" r="40" fill="url(#gRed)"/>
+        <path d="M220 256q8-30 34-30q-6 30-34 30" fill="#B8F34A"/><path d="M135 281q-6-22-28-22q4 24 28 22" fill="#8ccf2e"/>
+        <path d="M65 350h310l-38 112q-5 14-20 14H123q-15 0-20-14z" fill="url(#gWick)"/>
+        <path d="M78 385h284M90 420h260M102 452h236M125 355l20 115M175 355l8 118M225 355v118M275 355l-8 118M325 355l-20 115" stroke="#5e3612" stroke-width="4" opacity=".55"/>
+        <rect x="56" y="338" width="328" height="24" rx="12" fill="url(#gWick)"/>
+        <use href="#bot" x="350" y="170" width="140" height="165"/>
+      </svg>
+      <span class="float" style="left:2%;top:42%">🍎</span><span class="float" style="left:46%;top:4%;animation-delay:-2s">🥑</span><span class="float" style="right:4%;bottom:8%;animation-delay:-1s">🥕</span><span class="float" style="left:40%;top:32%;animation-delay:-3s">🍓</span>
+      <div class="stat glass" style="right:0;top:6%"><b id="hsItems">0</b>items tracked here</div>
+      <div class="stat glass" style="left:0;bottom:2%;animation-delay:-3s"><b id="hsSaved">0</b>items saved here</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap reveal">
+    <h2>Smarter kitchens, less waste</h2>
+    <p class="sub">FoodSave AI is a university project that helps households check, plan, track and share food. It runs in your browser, and your data stays on this device.</p>
+    <div class="grid g3" id="features">
+      <a class="card hov" href="#scanner" style="text-decoration:none"><h3>📷 Freshness Scanner</h3><p>Upload a photo and get visual indicators with storage advice.</p></a>
+      <a class="card hov" href="#recipes" style="text-decoration:none"><h3>🍲 Recipe Generator</h3><p>Turn ingredients and leftovers into meals.</p></a>
+      <a class="card hov" href="#tracker" style="text-decoration:none"><h3>⏳ Expiry Tracker</h3><p>Countdowns, alerts and a searchable inventory.</p></a>
+      <a class="card hov" href="#prediction" style="text-decoration:none"><h3>📈 Waste Prediction</h3><p>Estimate waste from your own records.</p></a>
+      <a class="card hov" href="#donation" style="text-decoration:none"><h3>🤝 Donation Connect</h3><p>List surplus food and manage requests.</p></a>
+      <a class="card hov" href="#home" data-chat style="text-decoration:none"><h3>🤖 Foodie AI</h3><p>Ask about storage, labels, recipes and waste.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="scanner" class="dark">
+  <div class="wrap">
+    <h2>🔬 Food Freshness Lab</h2>
+    <p class="sub"><span class="badge warn" id="scanMode">DEMO MODE — colour analysis, not real AI</span></p>
+    <div class="grid g2">
+      <div>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload food photo">
+          <div id="dropText"><div style="font-size:3rem">📸</div><b>Click or drop a food photo</b><br><small>JPG, PNG or WEBP, up to 8 MB</small></div>
+          <img id="preview" alt="Uploaded food preview" hidden><div class="beam"></div>
+        </div>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <div class="row" style="margin-top:14px">
+          <select id="scanType" style="max-width:230px" aria-label="Food type">
+            <option value="fruit">Fruit</option><option value="veg">Vegetables</option><option value="bread">Bread / bakery</option><option value="cooked">Cooked food</option><option value="protein">Meat / fish / eggs</option><option value="dairy">Dairy</option>
+          </select>
+          <button class="btn lime" id="scanBtn">Analyze photo</button>
+        </div>
+        <p class="err" id="scanErr" style="color:var(--orange)"></p>
+      </div>
+      <div class="card" id="scanOut"><h3>Results</h3><p>Upload a photo and press <b>Analyze photo</b>.</p>
+        <div class="note">A photo cannot show whether food is safe. Harmful bacteria are often invisible. When in doubt, throw it out.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="recipes">
+  <div class="wrap">
+    <h2>Turn Your Leftovers Into Delicious Meals!</h2>
+    <p class="sub"><span class="badge ok" id="recipeMode">Local recipe engine (not generative AI)</span></p>
+    <form class="card" id="rForm" novalidate>
+      <label for="ing">Add ingredients (press Enter or Add)</label>
+      <div class="row" style="flex-wrap:nowrap"><input id="ing" placeholder="e.g. potato, tomato, rice" maxlength="40"><button type="button" class="btn" id="addIng">Add</button></div>
+      <div id="chips" style="margin:12px 0"></div>
+      <div class="fields">
+        <div><label for="meal">Meal type</label><select id="meal"><option>Breakfast</option><option selected>Lunch</option><option>Dinner</option><option>Snacks</option></select></div>
+        <div><label for="diet">Dietary preference</label><select id="diet"><option value="any">No preference</option><option value="veg">Vegetarian</option><option value="vegan">Vegan</option><option value="nodairy">Dairy-free</option><option value="nogluten">Gluten-free ingredients</option></select></div>
+      </div>
+      <button class="btn">✨ Generate Recipe</button><p class="err" id="rErr"></p>
+    </form>
+    <div class="grid g3" id="rOut" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<section id="tracker" style="background:#fff">
+  <div class="wrap">
+    <h2>⏳ Smart Expiry Tracker</h2>
+    <p class="sub">"Expiring soon" means within 3 days. A date is a guide, not a safety test.</p>
+    <form class="card" id="iForm" novalidate>
+      <div class="fields">
+        <div><label for="iName">Food name</label><input id="iName" maxlength="50"></div>
+        <div><label for="iBuy">Purchase date</label><input type="date" id="iBuy"></div>
+        <div><label for="iExp">Expiry date</label><input type="date" id="iExp"></div>
+        <div><label for="iQty">Quantity</label><input type="number" id="iQty" min="0.1" step="0.1"></div>
+        <div><label for="iUnit">Unit</label><select id="iUnit"><option>pcs</option><option>kg</option><option>L</option><option>packs</option></select></div>
+        <div><label for="iCat">Category</label><select id="iCat"><option>Vegetables</option><option>Fruits</option><option>Dairy</option><option>Meat &amp; Fish</option><option>Grains &amp; Bakery</option><option>Cooked Food</option><option>Other</option></select></div>
+      </div>
+      <div class="row"><button class="btn" id="iSave">Add item</button><button type="button" class="btn ghost" id="iCancel" hidden>Cancel edit</button></div>
+      <p class="err" id="iErr"></p>
+    </form>
+    <div id="alerts"></div>
+    <div class="fields" style="margin-top:20px">
+      <input id="search" placeholder="🔍 Search food" aria-label="Search food">
+      <select id="fCat" aria-label="Filter category"><option value="">All categories</option></select>
+      <select id="fStat" aria-label="Filter status"><option value="">All statuses</option><option>Fresh</option><option>Expiring Soon</option><option>Expired</option></select>
+    </div>
+    <div class="grid g3" id="inv"></div>
+  </div>
+</section>
+
+<section id="prediction">
+  <div class="wrap">
+    <h2>📈 Food Waste Prediction</h2>
+    <p class="sub">These are estimates calculated from the data you enter. No trained ML model is used.</p>
+    <div class="grid g2">
+      <form class="card" id="wForm" novalidate>
+        <div class="fields">
+          <div><label for="wDate">Week starting</label><input type="date" id="wDate"></div>
+          <div><label for="wFood">Main food group</label><select id="wFood"><option>Vegetables</option><option>Fruits</option><option>Dairy</option><option>Meat &amp; Fish</option><option>Grains &amp; Bakery</option><option>Cooked Food</option></select></div>
+          <div><label for="wBuy">Purchased (kg)</label><input type="number" id="wBuy" min="0.1" step="0.1"></div>
+          <div><label for="wWaste">Wasted (kg)</label><input type="number" id="wWaste" min="0" step="0.1"></div>
+          <div><label for="wHome">Household size</label><input type="number" id="wHome" min="1" max="30" value="4"></div>
+          <div><label for="wFreq">How often you use it</label><select id="wFreq"><option value="0.8">Daily</option><option value="1" selected>Few times a week</option><option value="1.3">Weekly or less</option></select></div>
+        </div>
+        <button class="btn">Add record &amp; predict</button><p class="err" id="wErr"></p>
+      </form>
+      <div class="card" id="wOut"></div>
+      <div class="card"><h3>Weekly trend (kg)</h3><div id="cWeek"></div></div>
+      <div class="card"><h3>Monthly totals (kg)</h3><div id="cMonth"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" style="background:#eaf7ee">
+  <div class="wrap">
+    <h2>Your Sustainability Dashboard</h2>
+    <p class="sub" id="demoFlag"></p>
+    <div class="grid g3" id="kpis"></div>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card"><h3>Weekly food usage</h3><small>Items used or donated, last 7 days</small><div id="cUse"></div></div>
+      <div class="card"><h3>Saved vs wasted</h3><small>Cumulative, last 4 weeks</small><div id="cLine"></div></div>
+      <div class="card"><h3>Inventory by category</h3><div id="cPie"></div></div>
+    </div>
+    <div class="card" id="report" style="margin-top:22px"></div>
+    <div class="row" style="justify-content:center;margin-top:22px">
+      <button class="btn" id="dl">⬇ Download monthly report</button>
+      <button class="btn ghost" id="clearDemo">Clear demo data</button>
+      <button class="btn ghost" id="resetAll">Reset all data</button>
+    </div>
+  </div>
+</section>
+
+<section id="donation">
+  <div class="wrap">
+    <h2>🤝 Food Donation Connect</h2>
+    <p class="sub">Share surplus food before it is wasted.</p>
+    <form class="card" id="dForm" novalidate>
+      <div class="fields">
+        <div><label for="dName">Food name</label><input id="dName" maxlength="60"></div>
+        <div><label for="dQty">Quantity</label><input id="dQty" placeholder="e.g. 5 meal boxes" maxlength="40"></div>
+        <div><label for="dLoc">Pickup location</label><input id="dLoc" maxlength="80"></div>
+        <div><label for="dTime">Available pickup time</label><input type="datetime-local" id="dTime"></div>
+        <div><label for="dContact">Contact (phone or email)</label><input id="dContact" maxlength="60"></div>
+      </div>
+      <label style="display:flex;gap:8px;font-weight:400"><input type="checkbox" id="dSafe" style="width:auto">I confirm this food was stored safely and is fit to share.</label>
+      <button class="btn" style="margin-top:12px">List food</button><p class="err" id="dErr"></p>
+    </form>
+    <div class="note">Demo only: listings are saved in this browser and no one else can see them. Real donations need verified recipients, safe food handling and actual coordination.</div>
+    <div class="row" style="margin:22px 0"><button class="btn" id="tabAll">Available Food Donations</button><button class="btn ghost" id="tabMine">My Donation Listings</button></div>
+    <div class="grid g3" id="dons"></div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap reveal">
+    <h2>How It Works</h2><p class="sub">Four simple steps.</p>
+    <svg viewBox="0 0 1000 40" style="width:100%" aria-hidden="true"><path class="dash" d="M100 20C220-10 260 50 380 20S540-10 640 20 780 50 900 20" stroke="#B8F34A" stroke-width="3" fill="none"/></svg>
+    <div class="grid g4 steps">
+      <div class="card hov"><div class="icon3d">🥦</div><h3>01 – Add Your Food</h3></div>
+      <div class="card hov"><div class="icon3d">🧠</div><h3>02 – AI Analyzes Your Food</h3></div>
+      <div class="card hov"><div class="icon3d">💡</div><h3>03 – Get Smart Recommendations</h3></div>
+      <div class="card hov"><div class="icon3d">🌍</div><h3>04 – Save Food and Protect the Planet</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="wrap grid g2" style="align-items:center">
+    <svg viewBox="0 0 320 320" style="max-width:420px;width:100%;margin:auto" aria-hidden="true">
+      <ellipse class="dash" cx="160" cy="160" rx="152" ry="62" fill="none" stroke="#13A66B" stroke-width="2" transform="rotate(-18 160 160)"/>
+      <circle cx="160" cy="160" r="105" fill="url(#gSea)"/>
+      <path d="M90 100q40-40 80-22 10 22-18 30t-14 36q-34 16-42-10t-6-34zM190 165q40-18 62 6-6 50-44 68-20-6-12-34t-6-40z" fill="url(#gGr)"/>
+      <g font-size="34" text-anchor="middle"><text x="40" y="105">🍃</text><text x="285" y="85">🍎</text><text x="285" y="260">🥕</text><text x="45" y="255">🍇</text><text x="160" y="40">🌱</text><text x="160" y="310">♻️</text></g>
+    </svg>
+    <div>
+      <h2 style="text-align:left">Every Meal Saved Makes a Difference.</h2>
+      <p style="margin:10px 0 20px" id="impactNote"></p>
+      <div class="grid" style="grid-template-columns:1fr 1fr" id="counters"></div>
+    </div>
+  </div>
+</section>
+
+<section id="team" style="background:#fff">
+  <div class="wrap reveal">
+    <h2>Meet Our Team</h2>
+    <p class="sub">Instructor: <b>Dr. Fizza Zafar</b><br>Centre of Advanced Studies in Pure and Applied Mathematics (CASPAM)<br>Bahauddin Zakariya University, Multan, Pakistan</p>
+    <div class="grid g3" id="people" style="text-align:center"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap grid g4">
+    <div><h3 style="color:#fff">🌿 FoodSave AI</h3><p>Save Food. Reduce Waste. Feed the Future.</p><h4 style="margin-top:14px">About Project</h4><p>A university hackathon project for food sustainability.</p></div>
+    <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#about">About</a><a href="#dashboard">Dashboard</a><a href="#team">Our Team</a></div>
+    <div><h4>AI Features</h4><a href="#scanner">AI Scanner</a><a href="#recipes">Recipes</a><a href="#tracker">Expiry Tracker</a><a href="#prediction">Waste Prediction</a><a href="#donation">Food Donation</a></div>
+    <div><h4>Team Members</h4><p>Muskan (Group Leader)<br>Aiman Iqbal<br>Zunaira</p><h4 style="margin-top:14px">University</h4><p>CASPAM, Bahauddin Zakariya University, Multan</p></div>
+  </div>
+  <p style="text-align:center;margin-top:36px">Powered by Intelligence. Driven by Sustainability.<br><b style="color:var(--lime)">Don't Waste Food. Let AI Save It!</b></p>
+</footer>
+
+<button id="fab" data-chat aria-label="Open Foodie AI chat"><svg width="52" height="60" viewBox="0 0 120 140"><use href="#bot"/></svg></button>
+<div id="chat" role="dialog" aria-label="Foodie AI chat">
+  <div class="chead"><svg width="40" height="46"><use href="#bot" width="40" height="46"/></svg>
+    <div style="flex:1"><b>Foodie AI – Your Smart Food Companion</b><small id="chatMode">Demo mode: rule-based replies</small></div>
+    <button class="btn sm ghost" id="clearChat">Clear</button><button class="btn sm ghost" id="closeChat" aria-label="Close chat">✕</button></div>
+  <div id="msgs" aria-live="polite"></div>
+  <div id="sugs"></div>
+  <form id="cform"><input id="cin" placeholder="Ask about food..." maxlength="400" aria-label="Message"><button class="btn">Send</button></form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
